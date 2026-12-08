@@ -40,14 +40,192 @@
 <div class="col-sm-12 col-lg-8">
 <h1 id="update-history">Update History</h1>
 <div class="collapse">
-<input type="checkbox" id="collapse-section5" checked aria-hidden="true"> <label for="collapse-section5" checked aria-hidden="true"><strong>V1.4.0 / 03-June-2026</strong></label>
+<input type="checkbox" id="collapse-section6" checked aria-hidden="true"> <label for="collapse-section6" checked aria-hidden="true"><strong>V1.5.0 / 28-October-2026</strong></label>
 <div>
 <h2 id="official-release">Official release</h2>
 <ul>
-<li>Official Release of STM32CubeU3 HAL/LL Drivers supporting STM32U335xx/STM32U345xx/STM32U356xx/STM32U366xx/STM32U375xx/STM32U385xx/STM32U3B5xx/STM32U3C5xx devices</li>
+<li>Official Release of STM32CubeU3 HAL/LL Drivers supporting STM32U335xx/STM32U345xx/STM32U356xx/STM32U366xx/STM32U375xx/STM32U385xx/STM32U396xx/STM32U3A6xx/STM32U3B5xx/STM32U3C5xx devices</li>
 </ul>
 <h2 id="contents">Contents</h2>
 <h3 id="hal-drivers-updates"><strong>HAL Drivers</strong> updates</h3>
+<ul>
+<li><strong>HAL COMP</strong> driver
+<ul>
+<li>Add Intermediate speed and power macros for PWRMODE field of COMP_CSR register (adds or corrects compile-time definitions; updates parameter validation)</li>
+</ul></li>
+<li><strong>HAL CORTEX</strong> driver
+<ul>
+<li>Fix IS_NVIC_PRIO_INTERRUPT() macro to remove DebugMonitor and SVC IRQs from non-settable priority (adds or corrects compile-time definitions; updates parameter validation)</li>
+</ul></li>
+<li><strong>HAL_CRYP</strong> driver
+<ul>
+<li>SA0076 fixed</li>
+</ul></li>
+<li><strong>HAL DMA </strong> driver
+<ul>
+<li>Add check that each DMA node register block remains within the 64-Kbyte linked-list window</li>
+<li>Remove inline from DMA_List_CheckNodesBaseAddresses for GNUC (v11 &amp; 12 ONLY)</li>
+<li>For clear documentation, acronyms have been provided in table</li>
+<li>Misra warning fixes</li>
+<li>Add some missing triggers for DMA2D in GPDMA1</li>
+<li>Add OCTOSPI2 DMA request definition</li>
+<li>Add GFXPAND DMA request definitions</li>
+</ul></li>
+<li><strong>HAL DMA2D </strong> new driver</li>
+<li><strong>HAL EXTI </strong> driver
+<ul>
+<li>Add GPIO portF for STM32U3 1.5M and 2M</li>
+</ul></li>
+<li><strong>HAL FLASH </strong> driver
+<ul>
+<li>Misra warning fixes</li>
+<li>Unlock flash process before operation callbacks</li>
+</ul></li>
+<li><strong>HAL FMC </strong> new driver</li>
+<li><strong>HAL GFXPAND </strong> new driver</li>
+<li><strong>HAL GPIO </strong> new driver
+<ul>
+<li>Add octospi manager alternate functions macros</li>
+</ul></li>
+<li><strong>HAL GTZC </strong> driver
+<ul>
+<li>Update driver for STMU3 1.5M</li>
+</ul></li>
+<li><strong>HAL I2C </strong> driver
+<ul>
+<li>Add I2C4 instance</li>
+</ul></li>
+<li><strong>HAL I3C </strong> driver
+<ul>
+<li>Solve deadlock when status fifo is enabled</li>
+<li>Fix I3C Controller IT-Mode Hang with StatusFifo Enabled</li>
+<li>Misra warning fixes</li>
+</ul></li>
+<li><strong>HAL IWDG </strong> driver
+<ul>
+<li>Add missing write access enable before writing EWCR register in IRQ handler</li>
+</ul></li>
+<li><strong>HAL LPTIM </strong> driver
+<ul>
+<li>Make corrections in LPTIM_IC2SOURCE_MSIS macros</li>
+</ul></li>
+<li><strong>HAL MDF </strong> driver
+<ul>
+<li>Handle one flag at a time in HAL_MDF_IRQHandler</li>
+</ul></li>
+<li><strong>HAL PKA </strong> driver
+<ul>
+<li>Update seed error recover sequence for STM32U3</li>
+</ul></li>
+<li><strong>HAL PWR </strong> driver
+<ul>
+<li>Update HAL and LL driver for STM32U3 1.5M</li>
+</ul></li>
+<li><strong>HAL RCC </strong> driver
+<ul>
+<li>Update RCC for STM32U3 1.5M peripherals</li>
+<li>Add DMA2D and FMC CLK APIs</li>
+<li>Update RCC driver code regarding STM32U3 256K for VREFBUF, GPIOE and ADC12</li>
+<li>Add missing HAL API to manage LSECSS interrupt and callback</li>
+<li>Add LCD Periphclk in rcc driver</li>
+<li>Enable PLL unlock mode bit MSIKEEPLOOP and add CSS detection for workaround of Spurious MSI PLL unlock issue</li>
+</ul></li>
+<li><strong>HAL RNG </strong> driver
+<ul>
+<li>Update legacy seed Error sequence</li>
+<li>Use __HAL instead of LL macro in legacy RNG_RecoverSeedError</li>
+<li>Fix HAL_ERROR return for invalid RNG data</li>
+</ul></li>
+<li><strong>HAL RTC </strong> driver
+<ul>
+<li>Update RTC_ByteToBcd2 function to fix -Wconversion warning</li>
+</ul></li>
+<li><strong>HAL SPI </strong> driver
+<ul>
+<li>Fix initialization issue when using circular GPDMA with SPI</li>
+<li>Add a cast to avoid gcc compiler warnings</li>
+</ul></li>
+<li><strong>HAL TIM </strong> driver
+<ul>
+<li>Correct TIM15 TI2 I3C2 remap macro</li>
+</ul></li>
+<li><strong>HAL USART </strong> driver
+<ul>
+<li>Update USART2 support on STM32U3 2M and 1.5M devices</li>
+</ul></li>
+<li><strong>HAL USB </strong> driver
+<ul>
+<li>Clear address fields before setting new address</li>
+<li>Correct host data toggle for OTG IP</li>
+<li>Use EP MASK to extract supported EP addresses</li>
+<li>Move inline keyword at the begin of functions</li>
+<li>Rework the use of timeouts</li>
+<li>Adjust busy wait loop before reading RX count</li>
+<li>Rework host disconnect detection based DDISC IT</li>
+<li>Standardize const qualifier position</li>
+<li>Correct misra warning for DRD IP</li>
+</ul></li>
+</ul>
+<h3 id="ll-drivers-updates"><strong>LL Drivers</strong> updates</h3>
+<ul>
+<li><strong>LL COMP</strong> driver
+<ul>
+<li>Add Intermediate speed and power macros for PWRMODE field of COMP_CSR register</li>
+</ul></li>
+<li><strong>LL DMA </strong> driver
+<ul>
+<li>Add some missing triggers for DMA2D in GPDMA1</li>
+<li>Add OCTOSPI2 DMA request definition</li>
+</ul></li>
+<li><strong>LL EXTI </strong> driver
+<ul>
+<li>Add GPIO portF for STM32U3 1.5M and 2M</li>
+</ul></li>
+<li><strong>LL PKA </strong> driver
+<ul>
+<li>Update seed error recover sequence for STM32U3</li>
+</ul></li>
+<li><strong>LL PWR </strong> driver
+<ul>
+<li>Update HAL and LL driver for STM32U3 1.5M</li>
+</ul></li>
+<li><strong>LL RCC </strong> driver
+<ul>
+<li>Add DMA2D and FMC CLK APIs</li>
+<li>Update RCC driver code regarding STM32U3 256K for VREFBUF, GPIOE and ADC12</li>
+<li>Add missing HAL API to manage LSECSS interrupt and callback</li>
+<li>Enable PLL unlock mode bit MSIKEEPLOOP and add CSS detection for workaround of Spurious MSI PLL unlock issue</li>
+</ul></li>
+<li><strong>LL TIM </strong> driver
+<ul>
+<li>Correct TIM15 TI2 I3C2 remap macros</li>
+</ul></li>
+<li><strong>LL USART </strong> driver
+<ul>
+<li>Update USART2 support on STM32U3 2M and 1.5M devices</li>
+</ul></li>
+</ul>
+<h2 id="backward-compatibility">Backward compatibility</h2>
+<ul>
+<li>Not applicable</li>
+</ul>
+<h2 id="known-limitations">Known Limitations</h2>
+<ul>
+<li>Not applicable</li>
+</ul>
+<p><br />
+</p>
+</div>
+</div>
+<div class="collapse">
+<input type="checkbox" id="collapse-section5"  aria-hidden="true"> <label for="collapse-section5"  aria-hidden="true"><strong>V1.4.0 / 03-June-2026</strong></label>
+<div>
+<h2 id="official-release-1">Official release</h2>
+<ul>
+<li>Official Release of STM32CubeU3 HAL/LL Drivers supporting STM32U335xx/STM32U345xx/STM32U356xx/STM32U366xx/STM32U375xx/STM32U385xx/STM32U3B5xx/STM32U3C5xx devices</li>
+</ul>
+<h2 id="contents-1">Contents</h2>
+<h3 id="hal-drivers-updates-1"><strong>HAL Drivers</strong> updates</h3>
 <ul>
 <li><strong>HAL ADC</strong> driver
 <ul>
@@ -134,7 +312,7 @@
 <li>Add get frame number support</li>
 </ul></li>
 </ul>
-<h3 id="ll-drivers-updates"><strong>LL Drivers</strong> updates</h3>
+<h3 id="ll-drivers-updates-1"><strong>LL Drivers</strong> updates</h3>
 <ul>
 <li><strong>LL ADC</strong> driver
 <ul>
@@ -145,11 +323,11 @@
 <li>Update RCC LL functions for RTC similar to other STM32 products</li>
 </ul></li>
 </ul>
-<h2 id="backward-compatibility">Backward compatibility</h2>
+<h2 id="backward-compatibility-1">Backward compatibility</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
-<h2 id="known-limitations">Known Limitations</h2>
+<h2 id="known-limitations-1">Known Limitations</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
@@ -160,15 +338,15 @@
 <div class="collapse">
 <input type="checkbox" id="collapse-section4" aria-hidden="true"> <label for="collapse-section4" checked aria-hidden="true"><strong>V1.3.0 / 04-February-2026</strong></label>
 <div>
-<h2 id="official-release-1">Official release</h2>
+<h2 id="official-release-2">Official release</h2>
 <ul>
 <li>Official Release of STM32CubeU3 HAL/LL Drivers supporting STM32U375xx/STM32U385xx/STM32U3B5xx/STM32U3C5xx devices
 <ul>
 <li>First delivery of HAL HSP driver</li>
 </ul></li>
 </ul>
-<h2 id="contents-1">Contents</h2>
-<h3 id="hal-drivers-updates-1"><strong>HAL Drivers</strong> updates</h3>
+<h2 id="contents-2">Contents</h2>
+<h3 id="hal-drivers-updates-2"><strong>HAL Drivers</strong> updates</h3>
 <ul>
 <li><strong>HAL CCB</strong> driver
 <ul>
@@ -311,7 +489,7 @@
 <li>Add IsMemoryMapped() API</li>
 </ul></li>
 </ul>
-<h3 id="ll-drivers-updates-1"><strong>LL Drivers</strong> updates</h3>
+<h3 id="ll-drivers-updates-2"><strong>LL Drivers</strong> updates</h3>
 <ul>
 <li><strong>LL COMP</strong> driver
 <ul>
@@ -365,11 +543,11 @@
 <li>Fix Misra-C:2012 warnings Rule-12.2</li>
 </ul></li>
 </ul>
-<h2 id="backward-compatibility-1">Backward compatibility</h2>
+<h2 id="backward-compatibility-2">Backward compatibility</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
-<h2 id="known-limitations-1">Known Limitations</h2>
+<h2 id="known-limitations-2">Known Limitations</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
@@ -384,8 +562,8 @@
 <ul>
 <li>Maintenance Release of STM32CubeU3 HAL/LL Drivers supporting STM32U375xx/STM32U385xx devices</li>
 </ul>
-<h2 id="contents-2">Contents</h2>
-<h3 id="hal-drivers-updates-2"><strong>HAL Drivers</strong> updates</h3>
+<h2 id="contents-3">Contents</h2>
+<h3 id="hal-drivers-updates-3"><strong>HAL Drivers</strong> updates</h3>
 <ul>
 <li><strong>HAL FLASH</strong> driver
 <ul>
@@ -411,7 +589,7 @@
 <li>Comments enhancement</li>
 </ul></li>
 </ul>
-<h3 id="ll-drivers-updates-2"><strong>LL Drivers</strong> updates</h3>
+<h3 id="ll-drivers-updates-3"><strong>LL Drivers</strong> updates</h3>
 <ul>
 <li><strong>LL PWR</strong> driver
 <ul>
@@ -422,11 +600,11 @@
 <li>Comments enhancement</li>
 </ul></li>
 </ul>
-<h2 id="backward-compatibility-2">Backward compatibility</h2>
+<h2 id="backward-compatibility-3">Backward compatibility</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
-<h2 id="known-limitations-2">Known Limitations</h2>
+<h2 id="known-limitations-3">Known Limitations</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
@@ -441,8 +619,8 @@
 <ul>
 <li>Maintenance Release of STM32CubeU3 HAL/LL Drivers supporting STM32U375xx/STM32U385xx devices</li>
 </ul>
-<h2 id="contents-3">Contents</h2>
-<h3 id="hal-drivers-updates-3"><strong>HAL Drivers</strong> updates</h3>
+<h2 id="contents-4">Contents</h2>
+<h3 id="hal-drivers-updates-4"><strong>HAL Drivers</strong> updates</h3>
 <ul>
 <li><strong>HAL CCB</strong> driver
 <ul>
@@ -498,7 +676,7 @@
 <li>Check BUSY flag instead of TC flag in indirect mode to be sure that command is well completed (FIFO flush)</li>
 </ul></li>
 </ul>
-<h3 id="ll-drivers-updates-3"><strong>LL Drivers</strong> updates</h3>
+<h3 id="ll-drivers-updates-4"><strong>LL Drivers</strong> updates</h3>
 <ul>
 <li><strong>LL LPUART</strong> driver
 <ul>
@@ -509,11 +687,11 @@
 <li>Solve Coverity out-of-bound memory access warning in use of USART_PRESCALER_TAB array</li>
 </ul></li>
 </ul>
-<h2 id="backward-compatibility-3">Backward compatibility</h2>
+<h2 id="backward-compatibility-4">Backward compatibility</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
-<h2 id="known-limitations-3">Known Limitations</h2>
+<h2 id="known-limitations-4">Known Limitations</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
@@ -528,7 +706,7 @@
 <ul>
 <li>First Official Release of STM32CubeU3 HAL/LL Drivers supporting STM32U375xx/STM32U385xx devices</li>
 </ul>
-<h2 id="contents-4">Contents</h2>
+<h2 id="contents-5">Contents</h2>
 <ul>
 <li>STM32CubeU3 HAL/LL Drivers supporting STM32U375xx/STM32U385xx devices :
 <ul>
@@ -541,11 +719,11 @@
 <li>STM32U375xx/STM32U385xx devices</li>
 <li>NUCLEO-U385RG-Q (Rev.E) board</li>
 </ul>
-<h2 id="backward-compatibility-4">Backward compatibility</h2>
+<h2 id="backward-compatibility-5">Backward compatibility</h2>
 <ul>
 <li>Not applicable</li>
 </ul>
-<h2 id="known-limitations-4">Known Limitations</h2>
+<h2 id="known-limitations-5">Known Limitations</h2>
 <ul>
 <li>None</li>
 </ul>
